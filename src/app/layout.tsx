@@ -1,9 +1,10 @@
+import "./google-name.css";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const siteUrl = "https://sojiki-nakahigashi.vercel.app";
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "草喰なかひがし｜京都・銀閣寺の四季を映す京料理",
   description:
@@ -26,3 +27,5 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="ja"><body>{children}</body></html>;
 }
+
+export const metadata = {...originalMetadata, title:"草喰なかひがし｜京都・銀閣寺の四季を映す京料理", openGraph:{...originalMetadata.openGraph,title:"草喰なかひがし｜京都・銀閣寺の四季を映す京料理"},twitter:{...originalMetadata.twitter,title:"草喰なかひがし｜京都・銀閣寺の四季を映す京料理"}};
